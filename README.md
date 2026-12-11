@@ -19,6 +19,7 @@
 
 <p align="center">
   <a href="https://leopardracer.github.io/ai-creator-agency/"><img src="https://img.shields.io/badge/%F0%9F%92%B8%20calculator-what's%20your%20agency%20worth%3F-e8643a?style=for-the-badge" alt="Calculator"></a>
+  <a href="https://docs.google.com/spreadsheets/d/1omQHssT7FngAhdz4qCyuV69NZBweqbUrK35tdIZbSlY/copy"><img src="https://img.shields.io/badge/%F0%9F%93%8A%20google%20sheet-make%20a%20copy-0f9d58?style=for-the-badge" alt="Google Sheet"></a>
   <a href="https://ref.viktor.com/leopardracer-x-3"><img src="https://img.shields.io/badge/built%20with-Viktor-6b4cf6?style=for-the-badge" alt="Built with Viktor"></a>
   <a href="https://x.com/leopardracer"><img src="https://img.shields.io/badge/follow-@leopardracer-111?style=for-the-badge&logo=x" alt="Follow @leopardracer"></a>
 </p>
@@ -29,6 +30,7 @@
 
 <p align="center">
   <a href="#-the-revenue-math">Revenue math</a> ·
+  <a href="#%EF%B8%8F-the-deck">Deck</a> ·
   <a href="#-install-in-one-sentence">Install</a> ·
   <a href="#-whats-in-the-kit">The kit</a> ·
   <a href="#-the-cli">CLI</a> ·
@@ -36,6 +38,14 @@
   <a href="#-the-overlap-trap">The overlap trap</a> ·
   <a href="#-faq">FAQ</a>
 </p>
+
+---
+
+## 📰 The full story
+
+This kit came out of one real job. I gave an AI employee one sentence and 16 creator handles, and wrote up everything that happened: the questions he asked back, the X rule he found, the first deck he threw out himself and the first two pitches that went out.
+
+**[Read the full story on X →](https://x.com/leopardracer)**
 
 ---
 
@@ -65,7 +75,9 @@ One brand deal is a post. An agency is a roster times a rate, every month.
 | Growth | 10 | 3 | $1,200 | **$36,000** | $7,200 |
 | Full roster | 14 | 4 | $1,800 | **$100,800** | $20,160 |
 
-**[→ Try your own numbers in the calculator](https://leopardracer.github.io/ai-creator-agency/)**: move the sliders and watch the monthly number change.
+<p align="center"><a href="https://leopardracer.github.io/ai-creator-agency/"><img src="assets/calculator.gif" alt="Calculator: sliders move from $8,000 to $100,800 a month" width="80%"></a></p>
+
+**[→ Try your own numbers in the calculator](https://leopardracer.github.io/ai-creator-agency/)**: move the sliders, watch the monthly number change, then hit **𝕏 Share my number** to post it. Every result has its own link.
 
 > Example rates to show how the math scales. Not results and not a promise of income. Plug your own numbers into [`kit/REVENUE_MATH.md`](kit/REVENUE_MATH.md).
 
@@ -139,7 +151,9 @@ No dependencies. Python 3.11+.
 
 **Option C. Hand the repo to your coding agent.** Paste the repo link and say "build my agency kit". [`AGENTS.md`](AGENTS.md) tells it what to do and what never to do.
 
-**Option D. Steal one file.** Need a rate card tonight? Take [`kit/RATE_CARD.md`](kit/RATE_CARD.md). Need outreach? [`kit/OUTREACH.md`](kit/OUTREACH.md).
+**Option D. No code: copy the Google Sheet.** [**Make a copy →**](https://docs.google.com/spreadsheets/d/1omQHssT7FngAhdz4qCyuV69NZBweqbUrK35tdIZbSlY/copy) Calculator, roster with on-deck checks, brand tracker with wave status, and rate card. Edit the purple cells.
+
+**Option E. Steal one file.** Need a rate card tonight? Take [`kit/RATE_CARD.md`](kit/RATE_CARD.md). Need outreach? [`kit/OUTREACH.md`](kit/OUTREACH.md).
 
 ---
 
@@ -164,7 +178,8 @@ No dependencies. Python 3.11+.
 | `agency math --creators 14 --posts 4 --rate 1800` | Your own monthly gross, creator payout and margin |
 | `agency math --target 100000` | How many creators you need to hit a monthly number |
 | `agency check` | Flags unconfirmed creators, shared operators, stale follower counts and guessed emails |
-| `agency build` | Writes the full kit to `out/` |
+| `agency build` | Writes the full kit to `out/`, including `deck.html` |
+| `agency deck` | Renders the 13-slide pitch deck as one HTML file |
 | `agency pitch "Brand A" --kind dm` | Prints one ready pitch: `dm`, `email` or `followup` |
 | `agency status` | Your outreach wave: prepared, found, approved, sent, on hold |
 
@@ -201,6 +216,7 @@ No dependencies. Python 3.11+.
 | [`kit/REVENUE_MATH.md`](kit/REVENUE_MATH.md) | Fill-in calculator: gross, creator payouts, your margin |
 | [`kit/ROSTER.md`](kit/ROSTER.md) | Group creators by what they make, run the roster check |
 | [`kit/CHEAT_SHEET.md`](kit/CHEAT_SHEET.md) | The whole process on one screen |
+| [Google Sheet](https://docs.google.com/spreadsheets/d/1omQHssT7FngAhdz4qCyuV69NZBweqbUrK35tdIZbSlY/copy) | Calculator, roster, brand tracker and rate card. Make a copy, no code |
 
 ### For brands (what you send)
 
@@ -216,6 +232,20 @@ No dependencies. Python 3.11+.
 |---|---|
 | [`examples/WAVE_1.md`](examples/WAVE_1.md) | The first real outreach wave: 5 brands prepared, 2 sent, 0 guessed addresses |
 | [`agency/data/`](agency/data) | Example config, 16-handle roster and 5-brand list the CLI runs on |
+
+---
+
+## 🖼️ The deck
+
+<p align="center"><img src="assets/deck-preview.png" alt="Six of the 13 slides" width="100%"></p>
+
+`agency deck` turns your roster and config into a brand-facing, 13-slide deck: cover, positioning, the brand's problem, roster, creator fit, reach with the overlap caveat, examples, pilot, process, measurement, boundaries, packages and next step.
+
+- One HTML file. Open it, press → to move between slides.
+- Print to PDF for a file to attach, one slide per page.
+- Your margin and internal notes never appear on it.
+
+**[See the sample deck →](https://leopardracer.github.io/ai-creator-agency/sample-deck.html)**
 
 ---
 

@@ -26,6 +26,7 @@ You are helping someone turn their creator roster into a pitch-ready agency kit.
 | `agency math [--creators N --posts N --rate N --target N]` | Revenue table and creators needed for a target |
 | `agency check` | Guardrail checks, exit code 1 on any BLOCK |
 | `agency build [--out DIR]` | Roster, 13-slide deck outline, rate card, revenue, outreach per brand |
+| `agency deck [--out FILE]` | 13-slide HTML pitch deck |
 | `agency pitch BRAND --kind dm/email/followup` | Print one pitch |
 | `agency status` | Outreach wave counts |
 
