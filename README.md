@@ -10,10 +10,21 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/license-MIT-black?style=for-the-badge" alt="MIT">
+  <a href="https://github.com/leopardracer/ai-creator-agency/actions/workflows/ci.yml"><img src="https://github.com/leopardracer/ai-creator-agency/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/leopardracer/ai-creator-agency/releases"><img src="https://img.shields.io/github/v/release/leopardracer/ai-creator-agency?color=6b4cf6" alt="Release"></a>
+  <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776ab" alt="Python 3.11 to 3.13">
+  <img src="https://img.shields.io/badge/dependencies-0-success" alt="0 dependencies">
+  <img src="https://img.shields.io/github/license/leopardracer/ai-creator-agency?color=black" alt="MIT">
+</p>
+
+<p align="center">
+  <a href="https://leopardracer.github.io/ai-creator-agency/"><img src="https://img.shields.io/badge/%F0%9F%92%B8%20calculator-what's%20your%20agency%20worth%3F-e8643a?style=for-the-badge" alt="Calculator"></a>
   <a href="https://ref.viktor.com/leopardracer-x-3"><img src="https://img.shields.io/badge/built%20with-Viktor-6b4cf6?style=for-the-badge" alt="Built with Viktor"></a>
-  <img src="https://img.shields.io/badge/revenue%20math-%24100K%2Fmo-e8643a?style=for-the-badge" alt="$100K/mo revenue math">
   <a href="https://x.com/leopardracer"><img src="https://img.shields.io/badge/follow-@leopardracer-111?style=for-the-badge&logo=x" alt="Follow @leopardracer"></a>
+</p>
+
+<p align="center">
+  <img src="assets/demo.gif" alt="agency math, check and build in the terminal" width="100%">
 </p>
 
 <p align="center">
@@ -53,6 +64,8 @@ One brand deal is a post. An agency is a roster times a rate, every month.
 | Starter | 5 | 2 | $800 | **$8,000** | $1,600 |
 | Growth | 10 | 3 | $1,200 | **$36,000** | $7,200 |
 | Full roster | 14 | 4 | $1,800 | **$100,800** | $20,160 |
+
+**[→ Try your own numbers in the calculator](https://leopardracer.github.io/ai-creator-agency/)**: move the sliders and watch the monthly number change.
 
 > Example rates to show how the math scales. Not results and not a promise of income. Plug your own numbers into [`kit/REVENUE_MATH.md`](kit/REVENUE_MATH.md).
 
@@ -104,6 +117,12 @@ Windows (PowerShell):
 
 ```powershell
 irm https://raw.githubusercontent.com/leopardracer/ai-creator-agency/main/install.ps1 | iex
+```
+
+With pip:
+
+```bash
+pip install git+https://github.com/leopardracer/ai-creator-agency.git
 ```
 
 Manual:
@@ -196,7 +215,7 @@ No dependencies. Python 3.11+.
 | File | What it shows |
 |---|---|
 | [`examples/WAVE_1.md`](examples/WAVE_1.md) | The first real outreach wave: 5 brands prepared, 2 sent, 0 guessed addresses |
-| [`data/`](data) | Example config, 16-handle roster and 5-brand list the CLI runs on |
+| [`agency/data/`](agency/data) | Example config, 16-handle roster and 5-brand list the CLI runs on |
 
 ---
 
@@ -294,6 +313,12 @@ Yes. Swap the roster groups and the deck positioning. The process and the math d
 - The CLI never sends, posts or calls any API. It only reads your CSVs and writes files.
 - `agency.toml`, `roster.csv`, `brands.csv` and `out/` are in `.gitignore`, so your real roster and prices never get committed.
 - Example data uses placeholder handles and brands.
+
+---
+
+## 🤝 Contributing
+
+New outreach templates, deck variants for other niches and new checks are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) and the [changelog](CHANGELOG.md).
 
 ---
 
