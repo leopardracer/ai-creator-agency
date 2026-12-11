@@ -54,6 +54,10 @@ input[type=range]{width:100%;accent-color:var(--v);height:28px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font:700 16px Inter;text-decoration:none}
 .btn.p{background:var(--v);color:#fff}
 .btn.s{border:1px solid var(--line);color:var(--ink)}
+.share{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.share button,.share a{font:700 16px Inter;min-height:46px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.share .x{background:#fff;color:#000}
+.share .cp{background:#2c2a3c;color:#fff}
 .note{color:var(--mute);font-size:13px;margin-top:22px;max-width:70ch}
 .banner{margin-top:48px;border-top:1px solid var(--line);padding-top:28px;text-align:center}
 .banner img{width:min(560px,100%)}
@@ -90,6 +94,10 @@ input[type=range]{width:100%;accent-color:var(--v);height:28px}
     <small id="formula"></small>
     <div class="bar"><i id="bar"></i></div>
     <div class="goal" id="goal"></div>
+    <div class="share">
+      <a class="x" id="tw" target="_blank" rel="noopener">𝕏 Share my number</a>
+      <button class="cp" id="cp" type="button">Copy link</button>
+    </div>
     <div class="rows">
       <div><span>Creator payouts</span><b id="pay"></b></div>
       <div><span>Your margin / month</span><b id="mar"></b></div>
@@ -130,7 +138,20 @@ function calc(){
   const t=Math.max(0,+$("t").value||0),per=n*r;
   $("need").textContent=per>0?`${Math.ceil(t/per)} creators`:"";
   document.querySelectorAll(".presets button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===`${c},${n},${r}`));
+  const q=`?c=${c}&n=${n}&r=${r}&s=${Math.round(s*100)}`;
+  try{history.replaceState(null,"",q)}catch(e){}
+  const link=location.origin+location.pathname+q;
+  const text=`my creator agency would make ${usd(g)}/month 😳\n\n${c} creators × ${n} posts × ${usd(r)}\n\ncheck yours:`;
+  $("tw").href="https://x.com/intent/post?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(link);
+  $("cp").dataset.link=link;
 }
+$("cp").addEventListener("click",async e=>{
+  try{await navigator.clipboard.writeText(e.currentTarget.dataset.link);e.currentTarget.textContent="Copied ✓"}
+  catch(err){e.currentTarget.textContent="Copy failed"}
+  setTimeout(()=>{$("cp").textContent="Copy link"},1500);
+});
+const qp=new URLSearchParams(location.search);
+[["c","c"],["n","n"],["r","r"],["s","s"]].forEach(([k,id])=>{const v=qp.get(k);if(v!==null&&!isNaN(+v))$(id).value=v});
 inputs.forEach(i=>i.addEventListener("input",calc));
 $("t").addEventListener("input",calc);
 document.querySelectorAll(".presets button").forEach(b=>b.addEventListener("click",()=>{
