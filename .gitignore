@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+out/
+# your real data stays local
+agency.toml
+roster.csv
+brands.csv
