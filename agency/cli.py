@@ -11,8 +11,7 @@ from . import __version__, checks, render
 from .config import load
 from .revenue import SCENARIOS, Revenue, creators_needed, money, table
 
-ROOT = Path(__file__).resolve().parent.parent
-EXAMPLES = ROOT / "data"
+EXAMPLES = Path(__file__).resolve().parent / "data"
 
 
 def cmd_init(args) -> int:

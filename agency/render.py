@@ -9,7 +9,7 @@ from string import Template
 from .config import Agency, Brand
 from .revenue import Revenue, money
 
-TEMPLATES = Path(__file__).resolve().parent.parent / "templates"
+TEMPLATES = Path(__file__).resolve().parent / "templates"
 
 DECK = [
     ("Cover", "{name}, {positioning}"),
