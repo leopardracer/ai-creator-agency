@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-creator-agency"
+version = "1.0.0"
+description = "Turn a creator roster into a pitch-ready agency kit: roster, 13-slide deck, rate card, outreach and revenue math."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "leopardracer" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+agency = "agency.cli:main"
+
+[tool.setuptools]
+packages = ["agency"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
