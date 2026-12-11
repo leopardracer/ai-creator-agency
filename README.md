@@ -19,7 +19,6 @@
 
 <p align="center">
   <a href="https://leopardracer.github.io/ai-creator-agency/"><img src="https://img.shields.io/badge/%F0%9F%92%B8%20calculator-what's%20your%20agency%20worth%3F-e8643a?style=for-the-badge" alt="Calculator"></a>
-  <a href="https://docs.google.com/spreadsheets/d/1omQHssT7FngAhdz4qCyuV69NZBweqbUrK35tdIZbSlY/copy"><img src="https://img.shields.io/badge/%F0%9F%93%8A%20google%20sheet-make%20a%20copy-0f9d58?style=for-the-badge" alt="Google Sheet"></a>
   <a href="https://ref.viktor.com/leopardracer-x-3"><img src="https://img.shields.io/badge/built%20with-Viktor-6b4cf6?style=for-the-badge" alt="Built with Viktor"></a>
   <a href="https://x.com/leopardracer"><img src="https://img.shields.io/badge/follow-@leopardracer-111?style=for-the-badge&logo=x" alt="Follow @leopardracer"></a>
 </p>
@@ -151,9 +150,7 @@ No dependencies. Python 3.11+.
 
 **Option C. Hand the repo to your coding agent.** Paste the repo link and say "build my agency kit". [`AGENTS.md`](AGENTS.md) tells it what to do and what never to do.
 
-**Option D. No code: copy the Google Sheet.** [**Make a copy →**](https://docs.google.com/spreadsheets/d/1omQHssT7FngAhdz4qCyuV69NZBweqbUrK35tdIZbSlY/copy) Calculator, roster with on-deck checks, brand tracker with wave status, and rate card. Edit the purple cells.
-
-**Option E. Steal one file.** Need a rate card tonight? Take [`kit/RATE_CARD.md`](kit/RATE_CARD.md). Need outreach? [`kit/OUTREACH.md`](kit/OUTREACH.md).
+**Option D. Steal one file.** Need a rate card tonight? Take [`kit/RATE_CARD.md`](kit/RATE_CARD.md). Need outreach? [`kit/OUTREACH.md`](kit/OUTREACH.md).
 
 ---
 
@@ -216,7 +213,6 @@ No dependencies. Python 3.11+.
 | [`kit/REVENUE_MATH.md`](kit/REVENUE_MATH.md) | Fill-in calculator: gross, creator payouts, your margin |
 | [`kit/ROSTER.md`](kit/ROSTER.md) | Group creators by what they make, run the roster check |
 | [`kit/CHEAT_SHEET.md`](kit/CHEAT_SHEET.md) | The whole process on one screen |
-| [Google Sheet](https://docs.google.com/spreadsheets/d/1omQHssT7FngAhdz4qCyuV69NZBweqbUrK35tdIZbSlY/copy) | Calculator, roster, brand tracker and rate card. Make a copy, no code |
 
 ### For brands (what you send)
 

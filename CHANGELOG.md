@@ -5,7 +5,6 @@
 ### Added
 - `agency deck`: a 13-slide, brand-facing pitch deck as one HTML file. Arrow keys to present, print to PDF for a file. `agency build` now writes `deck.html` too
 - Calculator: **Share my number** on X and shareable links for every result (`?c=14&n=4&r=1800`)
-- Google Sheet version of the kit: calculator, roster with on-deck checks, brand tracker, rate card
 - Sample deck on the calculator site
 - Example roster now adds up to the real run: ~894K gross followers across 14 handles
 
