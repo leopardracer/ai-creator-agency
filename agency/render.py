@@ -145,6 +145,9 @@ def build(agency: Agency, out: Path) -> list[Path]:
         "DECK.md": deck_md(agency),
         "REVENUE.md": revenue_md(agency),
     }
+    from .deck import render_deck
+
+    files["deck.html"] = render_deck(agency).rstrip("\n")
     written = []
     for name, body in files.items():
         p = out / name

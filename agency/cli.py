@@ -75,6 +75,18 @@ def cmd_pitch(args) -> int:
     return 0
 
 
+def cmd_deck(args) -> int:
+    from .deck import render_deck
+
+    agency = load(args.config)
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render_deck(agency), encoding="utf-8")
+    print(f"write  {out}")
+    print("\nOpen it in a browser to present. Print to PDF for a file (one slide per page).")
+    return 0
+
+
 def cmd_status(args) -> int:
     agency = load(args.config)
     b = agency.brands
@@ -123,6 +135,11 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--out", default="out")
     s.add_argument("--force", action="store_true")
     s.set_defaults(func=cmd_build)
+
+    s = sub.add_parser("deck", help="render the 13-slide pitch deck as HTML")
+    s.add_argument("--config", default="agency.toml")
+    s.add_argument("--out", default="out/deck.html")
+    s.set_defaults(func=cmd_deck)
 
     s = sub.add_parser("pitch", help="print one brand's DM, email or follow-up")
     s.add_argument("brand")

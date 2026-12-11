@@ -6,7 +6,7 @@ def test_build_writes_kit(workdir):
     agency = load(workdir / "agency.toml")
     files = render.build(agency, workdir / "out")
     names = {p.name for p in files}
-    assert {"ROSTER.md", "DECK.md", "RATE_CARD.md", "REVENUE.md"} <= names
+    assert {"ROSTER.md", "DECK.md", "RATE_CARD.md", "REVENUE.md", "deck.html"} <= names
     assert len([n for n in names if n.endswith(".txt")]) == 3 * len(agency.brands)
 
 
@@ -31,3 +31,20 @@ def test_dm_under_500_chars(workdir):
     agency = load(workdir / "agency.toml")
     for b in agency.brands:
         assert len(render.outreach(agency, b, "dm")) < 500
+
+
+def test_deck_html_has_13_slides(workdir):
+    from agency.deck import render_deck
+
+    page = render_deck(load(workdir / "agency.toml"))
+    assert page.count('<section class="s') == 13
+    assert "overlap not deduplicated" in page
+    assert "<script>alert" not in page
+
+
+def test_deck_escapes_names(workdir):
+    from agency.deck import render_deck
+
+    cfg = workdir / "agency.toml"
+    cfg.write_text(cfg.read_text().replace('name = "Feedcraft"', 'name = "<b>X</b>"'))
+    assert "&lt;b&gt;X&lt;/b&gt;" in render_deck(load(cfg))
