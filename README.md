@@ -20,6 +20,7 @@
   <a href="#-the-revenue-math">Revenue math</a> ·
   <a href="#-install-in-one-sentence">Install</a> ·
   <a href="#-whats-in-the-kit">The kit</a> ·
+  <a href="#-the-cli">CLI</a> ·
   <a href="#-how-it-works">How it works</a> ·
   <a href="#-the-overlap-trap">The overlap trap</a> ·
   <a href="#-faq">FAQ</a>
@@ -91,14 +92,80 @@ He came back with:
   <a href="https://ref.viktor.com/leopardracer-x-3"><b>→ Start your first job with @viktor_com</b></a>
 </p>
 
-**Option B. Fork and fill the templates yourself**
+**Option B. Install the CLI and build the kit from your own roster**
+
+macOS / Linux:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/leopardracer/ai-creator-agency/main/install.sh | bash
+```
+
+Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/leopardracer/ai-creator-agency/main/install.ps1 | iex
+```
+
+Manual:
 
 ```bash
 git clone https://github.com/leopardracer/ai-creator-agency.git
-cd ai-creator-agency/kit
+cd ai-creator-agency
+pip install -e .
+agency init my-agency && cd my-agency
+agency check && agency build
 ```
 
-**Option C. Steal one file.** Need a rate card tonight? Take [`kit/RATE_CARD.md`](kit/RATE_CARD.md). Need outreach? [`kit/OUTREACH.md`](kit/OUTREACH.md).
+No dependencies. Python 3.11+.
+
+**Option C. Hand the repo to your coding agent.** Paste the repo link and say "build my agency kit". [`AGENTS.md`](AGENTS.md) tells it what to do and what never to do.
+
+**Option D. Steal one file.** Need a rate card tonight? Take [`kit/RATE_CARD.md`](kit/RATE_CARD.md). Need outreach? [`kit/OUTREACH.md`](kit/OUTREACH.md).
+
+---
+
+## 💻 The CLI
+
+<table>
+<tr>
+<td width="50%"><img src="assets/demo-math.png" alt="agency math"><br><sub><b>agency math</b>: your monthly number and how many creators you need</sub></td>
+<td width="50%"><img src="assets/demo-check.png" alt="agency check"><br><sub><b>agency check</b>: guardrails before anything goes out</sub></td>
+</tr>
+<tr>
+<td colspan="2"><img src="assets/demo-build.png" alt="agency build"><br><sub><b>agency build</b>: roster, 13-slide deck outline, rate card, revenue and a DM, email and follow-up for every brand</sub></td>
+</tr>
+</table>
+
+### For you
+
+| Command | What it does |
+|---|---|
+| `agency init DIR` | Copies an example config, roster and brand list to start from |
+| `agency math` | Starter, growth and full-roster scenarios |
+| `agency math --creators 14 --posts 4 --rate 1800` | Your own monthly gross, creator payout and margin |
+| `agency math --target 100000` | How many creators you need to hit a monthly number |
+| `agency check` | Flags unconfirmed creators, shared operators, stale follower counts and guessed emails |
+| `agency build` | Writes the full kit to `out/` |
+| `agency pitch "Brand A" --kind dm` | Prints one ready pitch: `dm`, `email` or `followup` |
+| `agency status` | Your outreach wave: prepared, found, approved, sent, on hold |
+
+### For scripts and agents
+
+| Command | What it does |
+|---|---|
+| `agency check` | Exit code `1` on any blocking issue, `0` when clear |
+| `agency build --force` | Builds a draft even with blocking issues |
+| `scripts/new_wave.sh` | Check, build and status in one run |
+| `python scripts/export_pitches.py` | Every approved brand's DM and email in one file |
+
+### What `agency check` blocks
+
+| Problem | Why it blocks |
+|---|---|
+| A pitch names a creator who hasn't confirmed | Their name can't go in front of a brand yet |
+| A pitch names an account that shares an operator | Same person counted twice as separate reach |
+| An email with no public source | Never guess an address. Use `not found` |
+| A brand marked sent but never approved | Nothing goes out without your yes |
 
 ---
 
@@ -129,6 +196,7 @@ cd ai-creator-agency/kit
 | File | What it shows |
 |---|---|
 | [`examples/WAVE_1.md`](examples/WAVE_1.md) | The first real outreach wave: 5 brands prepared, 2 sent, 0 guessed addresses |
+| [`data/`](data) | Example config, 16-handle roster and 5-brand list the CLI runs on |
 
 ---
 
@@ -213,8 +281,19 @@ It's the full-roster example: 14 creators × 4 posts × $1,800. Your rates decid
 **Where are the real prices, brands and handles?**
 Not in this repo. Rates, brand names and creator details stay private. The templates give you the structure.
 
+**Do I need to code?**
+No. The `kit/` templates work on their own. The CLI is there if you want the kit generated from a spreadsheet.
+
 **Can I use this for a non-AI niche?**
 Yes. Swap the roster groups and the deck positioning. The process and the math don't change.
+
+---
+
+## 🔒 Privacy
+
+- The CLI never sends, posts or calls any API. It only reads your CSVs and writes files.
+- `agency.toml`, `roster.csv`, `brands.csv` and `out/` are in `.gitignore`, so your real roster and prices never get committed.
+- Example data uses placeholder handles and brands.
 
 ---
 
