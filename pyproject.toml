@@ -7,10 +7,22 @@ name = "ai-creator-agency"
 version = "1.0.0"
 description = "Turn a creator roster into a pitch-ready agency kit: roster, 13-slide deck, rate card, outreach and revenue math."
 readme = "README.md"
+keywords = ["creator-economy", "influencer-marketing", "agency", "brand-deals", "cli"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Environment :: Console",
+  "Intended Audience :: Other Audience",
+]
+
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "leopardracer" }]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/leopardracer/ai-creator-agency"
+Calculator = "https://leopardracer.github.io/ai-creator-agency/"
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
@@ -20,6 +32,9 @@ agency = "agency.cli:main"
 
 [tool.setuptools]
 packages = ["agency"]
+
+[tool.setuptools.package-data]
+agency = ["templates/*.txt", "data/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
