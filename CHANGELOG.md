@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.1.0] - 2026-12-11
+
+### Added
+- `agency deck`: a 13-slide, brand-facing pitch deck as one HTML file. Arrow keys to present, print to PDF for a file. `agency build` now writes `deck.html` too
+- Calculator: **Share my number** on X and shareable links for every result (`?c=14&n=4&r=1800`)
+- Google Sheet version of the kit: calculator, roster with on-deck checks, brand tracker, rate card
+- Sample deck on the calculator site
+- Example roster now adds up to the real run: ~894K gross followers across 14 handles
+
 ## [1.0.0] - 2026-12-11
 
 The first release of the AI Creator Agency kit, built from one sentence.

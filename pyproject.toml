@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-creator-agency"
-version = "1.0.0"
+version = "1.1.0"
 description = "Turn a creator roster into a pitch-ready agency kit: roster, 13-slide deck, rate card, outreach and revenue math."
 readme = "README.md"
 keywords = ["creator-economy", "influencer-marketing", "agency", "brand-deals", "cli"]
