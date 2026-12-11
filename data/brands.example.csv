@@ -1,0 +1,6 @@
+name,contact,contact_source,checked_on,has_sponsorship_program,outcome,creators,approved,sent
+Brand A,partners@brand-a.example,brand-a.example/partners,2026-12-08,yes,take one useful app from idea to deployment,@creator01;@creator02;@creator03,yes,yes
+Brand B,hello@brand-b.example,brand-b.example/contact,2026-12-08,yes,review a real pull request and explain every decision,@creator01;@creator04;@creator05,yes,yes
+Brand C,collab@brand-c.example,brand-c.example/build,2026-12-08,no,turn a plain-language brief into a working dashboard,@creator02;@creator06;@creator07,no,no
+Brand D,not found,,2026-12-08,yes,turn a script into a narrated product demo,@creator09;@creator10;@creator13,no,no
+Brand E,not found,,2026-12-08,yes,show one brief in three finished video takes,@creator11;@creator12;@creator14,no,no

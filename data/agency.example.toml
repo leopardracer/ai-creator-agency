@@ -1,0 +1,34 @@
+# Copy with `agency init`, then edit.
+
+[agency]
+name = "Feedcraft"
+operator = "@yourhandle"
+niche = "AI coding, agents and tools"
+positioning = "X creator campaigns for AI coding, agents and tools"
+
+[math]
+rate_per_post = 1800      # average rate per sponsored post, USD
+posts_per_creator = 4     # per creator per month
+creator_share = 0.8       # share of gross paid to creators
+
+[files]
+roster = "roster.csv"
+brands = "brands.csv"
+
+[[packages]]
+name = "Pilot"
+creators = 3
+includes = "One product, one brief, one post per creator, tracked links, final readout"
+price = "$"
+
+[[packages]]
+name = "Launch"
+creators = 5
+includes = "Pilot plus quote posts and a second wave after the readout"
+price = "$"
+
+[[packages]]
+name = "Monthly"
+creators = 8
+includes = "Recurring posts across the roster, monthly report"
+price = "$ / month"
